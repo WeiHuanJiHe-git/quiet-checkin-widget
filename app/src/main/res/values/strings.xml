@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">安静打卡</string>
+    <string name="close">关闭</string>
+    <string name="widget_description">静音的每周打卡提醒</string>
+</resources>
