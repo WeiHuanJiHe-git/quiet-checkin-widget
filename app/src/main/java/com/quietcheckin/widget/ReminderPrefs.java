@@ -64,10 +64,6 @@ public final class ReminderPrefs {
         return value == null ? fallback : value;
     }
 
-    public static void text(Context c, String key, String value) {
-        get(c).edit().putString(key, value).commit();
-    }
-
     public static long nextEpoch(Context c) {
         return Math.addExact(number(c, "scheduleEpoch"), 1L);
     }
