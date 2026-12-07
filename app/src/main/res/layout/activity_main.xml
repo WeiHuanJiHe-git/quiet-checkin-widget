@@ -9,43 +9,135 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="20dp">
+
         <TextView
             android:id="@+id/heading"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="安静打卡"
+            android:text="@string/app_name"
             android:textSize="26sp"
             android:textColor="@color/text_primary"
-            android:padding="8dp"/>
+            android:padding="4dp"/>
+
         <Switch
             android:id="@+id/enabled"
             android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:text="启用提醒"/>
+            android:layout_marginTop="4dp"
+            android:text="启用打卡提醒"
+            android:textColor="@color/text_primary"/>
+
         <LinearLayout
             android:id="@+id/days"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
             android:orientation="horizontal"/>
-        <TimePicker
-            android:id="@+id/time_picker"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:timePickerMode="spinner"/>
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
             android:orientation="vertical"
             android:background="@drawable/bg_panel_card"
-            android:padding="8dp">
+            android:padding="12dp">
+
+            <Switch
+                android:id="@+id/morning_enabled"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="早班提醒"
+                android:textColor="@color/text_primary"/>
+
+            <TimePicker
+                android:id="@+id/time_picker_morning"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:timePickerMode="spinner"/>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="6dp"
+                android:background="@color/divider_subtle"/>
+
+            <Switch
+                android:id="@+id/evening_enabled"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="晚班提醒"
+                android:textColor="@color/text_primary"/>
+
+            <TimePicker
+                android:id="@+id/time_picker_evening"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:timePickerMode="spinner"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical"
+            android:background="@drawable/bg_panel_card"
+            android:padding="12dp">
+
+            <Switch
+                android:id="@+id/auto_open_wecom"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="亮屏自动打开企业微信"
+                android:textColor="@color/text_primary"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="亮屏解锁时直接拉起企业微信；锁屏时先弹柔和全屏页，一键解锁跳转。"
+                android:textSize="12sp"
+                android:textColor="@color/text_secondary"
+                android:paddingBottom="8dp"/>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginBottom="4dp"
+                android:background="@color/divider_subtle"/>
+
+            <Switch
+                android:id="@+id/keep_alive_enabled"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="后台保活模式（可选）"
+                android:textColor="@color/text_primary"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="开启后在通知栏挂一条静音折叠状态，降低国产系统划后台后的拦截概率。"
+                android:textSize="12sp"
+                android:textColor="@color/text_secondary"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical"
+            android:background="@drawable/bg_panel_card"
+            android:padding="12dp">
+
             <TextView
                 android:id="@+id/status"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="能力与权限"
-                android:textSize="14sp"
+                android:textSize="13sp"
                 android:textColor="@color/text_secondary"
-                android:padding="8dp"/>
+                android:lineSpacingExtra="3dp"
+                android:padding="4dp"/>
+
             <Button
                 android:id="@+id/notification_settings"
                 android:layout_width="match_parent"
@@ -56,47 +148,73 @@
                 android:background="@drawable/bg_soft_button"
                 android:layout_marginTop="8dp"
                 android:visibility="gone"/>
+
             <Button
                 android:id="@+id/channel_settings"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="48dp"
-                android:text="静音渠道设置"
+                android:text="恢复静音渠道设置"
                 android:textColor="@color/text_primary"
                 android:background="@drawable/bg_soft_button"
                 android:layout_marginTop="8dp"
                 android:visibility="gone"/>
+
             <Button
                 android:id="@+id/exact_settings"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="48dp"
-                android:text="精确闹钟设置"
+                android:text="开启精确闹钟权限"
                 android:textColor="@color/text_primary"
                 android:background="@drawable/bg_soft_button"
                 android:layout_marginTop="8dp"
                 android:visibility="gone"/>
+
             <Button
                 android:id="@+id/fullscreen_settings"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="48dp"
-                android:text="全屏权限设置"
+                android:text="开启锁屏全屏提醒权限"
                 android:textColor="@color/text_primary"
                 android:background="@drawable/bg_soft_button"
                 android:layout_marginTop="8dp"
                 android:visibility="gone"/>
+
             <Button
                 android:id="@+id/overlay_settings"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="48dp"
-                android:text="悬浮窗设置（可选）"
+                android:text="开启悬浮窗（亮屏自动开企业微信必备）"
                 android:textColor="@color/text_primary"
                 android:background="@drawable/bg_soft_button"
                 android:layout_marginTop="8dp"
                 android:visibility="gone"/>
+
+            <Button
+                android:id="@+id/battery_settings"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="忽略电池优化（防杀后台）"
+                android:textColor="@color/text_primary"
+                android:background="@drawable/bg_soft_button"
+                android:layout_marginTop="8dp"
+                android:visibility="gone"/>
+
+            <Button
+                android:id="@+id/app_details_settings"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="应用详情（开启自启动 / 后台弹出界面）"
+                android:textColor="@color/text_secondary"
+                android:background="@drawable/bg_soft_button"
+                android:layout_marginTop="8dp"/>
         </LinearLayout>
+
         <Button
             android:id="@+id/save"
             android:layout_width="match_parent"
@@ -105,12 +223,14 @@
             android:text="保存"
             android:textColor="@color/text_primary"
             android:background="@drawable/bg_soft_button"
-            android:layout_marginTop="8dp"/>
+            android:layout_marginTop="14dp"/>
+
         <Button
             android:id="@+id/preview"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="预览全屏提醒"
-            android:textColor="@color/text_secondary" style="@android:style/Widget.DeviceDefault.Button.Borderless"/>
+            android:textColor="@color/text_secondary"
+            style="@android:style/Widget.DeviceDefault.Button.Borderless"/>
     </LinearLayout>
 </ScrollView>

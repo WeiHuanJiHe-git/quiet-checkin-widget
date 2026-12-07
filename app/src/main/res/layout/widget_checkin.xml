@@ -3,8 +3,9 @@
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="16dp"
+    android:padding="14dp"
     android:background="@drawable/bg_widget_card">
+
     <TextView
         android:id="@+id/widget_toggle"
         android:layout_width="wrap_content"
@@ -12,34 +13,43 @@
         android:layout_alignParentEnd="true"
         android:gravity="center"
         android:text="已关闭"
+        android:textSize="13sp"
         android:textColor="@color/text_secondary"
         android:background="@drawable/bg_soft_button"
         android:paddingLeft="12dp"
         android:paddingRight="12dp"
         android:minHeight="48dp"/>
+
     <TextView
         android:id="@+id/widget_title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_toStartOf="@id/widget_toggle"
         android:layout_alignParentStart="true"
-        android:text="打卡提醒"
+        android:text="企业微信打卡"
+        android:textSize="13sp"
         android:textColor="@color/text_secondary"/>
+
     <TextView
         android:id="@+id/widget_time"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_toStartOf="@id/widget_toggle"
         android:layout_alignParentStart="true"
-        android:text="09:00"
-        android:textSize="30sp"
+        android:layout_below="@id/widget_title"
+        android:layout_marginTop="2dp"
+        android:text="08:50 / 18:05"
+        android:textSize="22sp"
         android:textColor="@color/text_primary"
-        android:layout_below="@id/widget_title"/>
+        android:maxLines="1"/>
+
     <TextView
         android:id="@+id/widget_days"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_below="@id/widget_time"
+        android:layout_marginTop="2dp"
         android:text="工作日"
+        android:textSize="13sp"
         android:textColor="@color/text_secondary"/>
 </RelativeLayout>

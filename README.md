@@ -1,9 +1,15 @@
-# 安静打卡
-原生 Java 17，每周重复、默认工作日 09:00，不包含节假日调休。首次保存才启用，可从桌面图标独立配置。删除最后一个小组件会停用并保留偏好。
+# 安静打卡（早晚双时段 + 企业微信自动拉起）
 
-构建需要 JDK 17、Android SDK Platform 35、Gradle 8.10.2，AGP 8.7.3。使用 ANDROID_HOME 或不入库的 local.properties 配置 sdk.dir。本次仅交付 37 个文本文件，不提供 wrapper 二进制和启动脚本。在独立构建副本执行 `gradle wrapper --gradle-version 8.10.2` 后可用 `./gradlew assembleDebug`、`./gradlew testDebugUnitTest`、`./gradlew lintDebug`；也可直接执行 `gradle assembleDebug`、`gradle :app:testDebugUnitTest`、`gradle assembleRelease`、`gradle lintDebug`。
-Release 默认未签名。发布时在独立构建副本使用 keytool 创建 keystore，在 signingConfigs 中从环境变量读取 storeFile、storePassword、keyAlias、keyPassword，再将 release.signingConfig 指向该配置。勿提交密钥及密码。
+纯原生 Java 17 极轻量安卓桌面小组件（零第三方运行时依赖），支持：
+- **每周重复日期**：默认工作日（周一至周五），不含调休/法定节假日。
+- **早晚双固定时段**：默认早班 `08:50`、晚班 `18:05`，各自可独立开关。
+- **自动打开企业微信（`com.tencent.wework`）**：亮屏解锁时直接自动拉起企业微信；锁屏/息屏时先弹出柔和低对比度全屏提醒页，支持一键解锁跳转企业微信或直接关闭。
+- **严格静音**：提醒渠道与可选后台保活渠道均默认无声、无震动、无呼吸灯；若渠道被改为有声或震动则拒绝发声通知。
+- **防杀后台增强**：提供一键忽略电池优化、直达应用详情（开启国产 ROM 自启动/后台弹出界面）、下次/上次触发状态诊断，以及可选的极轻量静音折叠后台保活开关。
 
-渠道被改为有声或震动时拒绝发布通知，可从设置页恢复静音。非精确模式可能延迟，延迟超过 15 分钟将跳过本次提醒。全屏显示受渠道、全屏权限、可选悬浮窗权限与设备后台策略影响。预览关闭不取消正式通知。
-
-Layer 1 是源码静态检查，不代表编译通过。Layer 2 JVM 单测、Layer 3 Gradle 构建与 Lint、Layer 4 设备验收均为 UNVERIFIED_ENV，本机缺少完整工具链。设备需覆盖 API 26/27/29/31/33/34/35、五种展示分支、权限撤销、时间回拨、DST、配置取消、预览接管、旧页关闭和日夜大字体显示。未生成 APK。
+## 构建说明
+- 本仓库已内置 `.github/workflows/build-apk.yml`，推送到 GitHub `main`/`master` 分支即可自动执行单测并构建 `app-debug.apk`（可在 Actions → Artifacts 下载）。
+- 本地构建需 JDK 17、Android SDK Platform 35、Gradle 8.10.2（AGP 8.7.3）：
+  ```bash
+  gradle :app:testDebugUnitTest :app:assembleDebug :app:lintDebug
+  ```
